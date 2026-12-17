@@ -20,4 +20,5 @@
 ### Étape 10 — Upload sans fichier (sans if-no-files-found: error)
 
 - Prédiction :job 25 plante 
-- Ligne affichée par l'upload : 
+- Ligne affichée par l'upload : `No files were found with the provided path: dossier-inexistant/. No artifacts will be uploaded.`
+- Résultat : job vert avec un warning, aucun artifact publié dans le run.
