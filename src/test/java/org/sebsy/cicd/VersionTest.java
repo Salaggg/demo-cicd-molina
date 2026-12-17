@@ -49,4 +49,25 @@ class VersionTest {
 
     assertEquals("2.0.0", next.toString());
   }
+
+  @Test
+  @DisplayName("0.0.0 is the smallest valid version")
+  void parse_accepts_all_zeros() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals(0, version.major());
+    assertEquals(0, version.minor());
+    assertEquals(0, version.patch());
+  }
+
+  @Test
+  @DisplayName("the major wins over any minor and patch")
+  void major_wins_over_minor_and_patch() {
+    Version two = Version.parse("2.0.0");
+    Version almostTwo = Version.parse("1.99.99");
+
+    int result = two.compareTo(almostTwo);
+
+    assertTrue(result > 0);
+  }
 }
