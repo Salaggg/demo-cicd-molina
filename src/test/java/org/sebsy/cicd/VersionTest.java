@@ -39,4 +39,14 @@ class VersionTest {
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
   }
+
+  @Test
+  @DisplayName("a breaking change resets minor and patch")
+  void next_major_resets_minor_and_patch() {
+    Version version = Version.parse("1.4.2");
+
+    Version next = version.nextMajor();
+
+    assertEquals("2.0.0", next.toString());
+  }
 }
