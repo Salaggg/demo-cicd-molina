@@ -29,3 +29,10 @@
 
 - Prédiction : le build échouera ; aucun test n'appelle nextPatch(), et les deux cas d'erreur (nombre négatif, lettres) ne sont jamais déclenchés.
 - Verdict JaCoCo : `Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.77, but expected minimum is 0.80` → BUILD FAILURE, prédiction juste.
+
+### Étape 12 — SpotBugs attrape un bug volontaire
+
+- Ligne : `[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ`
+- Run rouge : https://github.com/Salaggg/demo-cicd-molina/actions/runs/50101612535/job/154474471763?pr=2
+- Ce que la règle reproche : `==` compare l'adresse mémoire des deux String et non leur contenu, donc HEALTH=down pourrait ne jamais être reconnu ; il faut `equals` / `equalsIgnoreCase`.
+- Verdict local identique à la CI (BUILD FAILURE sur la même règle).
