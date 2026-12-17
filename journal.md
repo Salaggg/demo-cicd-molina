@@ -22,3 +22,10 @@
 - Prédiction :job 25 plante 
 - Ligne affichée par l'upload : `No files were found with the provided path: dossier-inexistant/. No artifacts will be uploaded.`
 - Résultat : job vert avec un warning, aucun artifact publié dans le run.
+
+## TP 08
+
+### Étape 7 — Seuil JaCoCo 80 % sur Version
+
+- Prédiction : le build échouera ; aucun test n'appelle nextPatch(), et les deux cas d'erreur (nombre négatif, lettres) ne sont jamais déclenchés.
+- Verdict JaCoCo : `Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.77, but expected minimum is 0.80` → BUILD FAILURE, prédiction juste.
