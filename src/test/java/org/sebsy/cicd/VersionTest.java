@@ -70,4 +70,26 @@ class VersionTest {
 
     assertTrue(result > 0);
   }
+
+  @Test
+  @DisplayName("a fix only moves the patch")
+  void next_patch_only_moves_the_patch() {
+    Version version = Version.parse("1.4.2");
+
+    Version next = version.nextPatch();
+
+    assertEquals("1.4.3", next.toString());
+  }
+
+  @Test
+  @DisplayName("letters are rejected, not read as numbers")
+  void parse_rejects_letters() {
+    assertThrows(IllegalArgumentException.class, () -> Version.parse("a.b.c"));
+  }
+
+  @Test
+  @DisplayName("a version number is never negative")
+  void constructor_rejects_negative_numbers() {
+    assertThrows(IllegalArgumentException.class, () -> new Version(-1, 0, 0));
+  }
 }
