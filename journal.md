@@ -11,3 +11,8 @@
 - Cache 1er run : `maven cache is not found`
 - Cache 2e run : `Cache hit for: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f`
 - Cause :au 1er run le cache Maven n'existait pas, donc toutes les dépendances ont été téléchargées puis sauvegardées en fin de job ; au 2e run le cache a été restauré, plus besoin de télécharger, d'où 27 s → 16 s. 
+
+### Étape 7 — Échec volontaire (maven.compiler.release = 25)
+
+- Prédiction :  build (25) restera vert, build (21) échouera car un JDK 21 ne peut pas compiler pour une version plus récente (25). 
+- Erreur exacte : 
