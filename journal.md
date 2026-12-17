@@ -16,3 +16,8 @@
 
 - Prédiction :  build (25) restera vert, build (21) échouera car un JDK 21 ne peut pas compiler pour une version plus récente (25). 
 - Erreur exacte : `[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]`
+
+### Étape 10 — Upload sans fichier (sans if-no-files-found: error)
+
+- Prédiction :job 25 plante 
+- Ligne affichée par l'upload : 
