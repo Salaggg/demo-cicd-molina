@@ -10,7 +10,12 @@ permissions:
 
 jobs:
   build:
+    name: build (${{ matrix.java }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['21', '25']
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -19,7 +24,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: ${{ matrix.java }}
           cache: maven
 
       - name: Build et tests
